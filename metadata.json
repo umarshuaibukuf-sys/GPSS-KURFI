@@ -1,0 +1,6 @@
+{
+  "name": "Government Pilot Secondary School Kurfi",
+  "description": "Offline school management, results computation, promotion engine, and A4 report card portal for Government Pilot Secondary School Kurfi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
