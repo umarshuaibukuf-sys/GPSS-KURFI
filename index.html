@@ -415,7 +415,7 @@
 
     .login-card {
       width: 100%;
-      max-width: 450px;
+      max-width: 500px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
@@ -439,13 +439,71 @@
 
     .role-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 4px;
       padding: 4px;
       background: var(--green-50);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       margin-bottom: 22px;
+    }
+
+    .subject-check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 12px;
+      padding: 10px 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      max-height: 185px;
+      overflow-y: auto;
+    }
+
+    .subject-check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .subject-check-item input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--green-800);
+      flex-shrink: 0;
+    }
+
+    .announcement-box {
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--green-50);
+      border: 1px solid var(--ok-border);
+      font-size: 13px;
+      color: var(--green-950);
+      line-height: 1.5;
+    }
+
+    .announcement-box strong {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--green-800);
+      margin-bottom: 2px;
+    }
+
+    .admin-account-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
     }
 
     .role-tab {
@@ -1729,6 +1787,28 @@
 
     const TRAITS = ["Punctuality", "Neatness", "Conduct", "Honesty", "Cooperation", "Sports"];
 
+    const STAFF_ROLES = [
+      "Principal",
+      "Vice Principal",
+      "Exam Officer",
+      "Form Master",
+      "Subject Teacher",
+      "Bursar",
+      "Guidance Counselor",
+      "Non-Teaching Staff"
+    ];
+
+    const STAFF_DEPARTMENTS = [
+      "Administration",
+      "Sciences",
+      "Mathematics & Computing",
+      "Languages",
+      "Arts & Humanities",
+      "Vocational & Technical",
+      "Accounts & Bursary",
+      "Support Staff"
+    ];
+
     const GRADE_SCALE = [
       { grade: "A", min: 75, max: 100, remark: "Excellent" },
       { grade: "B", min: 65, max: 74,  remark: "Very Good" },
@@ -1806,7 +1886,9 @@
       logout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
       plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
       menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>',
-      settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
+      settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+      staff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+      clipboard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>'
     };
 
     /* =====================================================================
@@ -1816,19 +1898,131 @@
       return {
         schoolName: "Government Pilot Secondary School Kurfi",
         ministryLine: "Katsina State Ministry of Education",
+        schoolCode: "KT-KRF-GPSS-01",
         address: "Kurfi Local Government Area, Katsina State, Nigeria",
         motto: "Knowledge, Discipline and Service",
+        schoolPhone: "+234 803 000 0000",
+        schoolEmail: "info@gpsskurfi.edu.ng",
+        yearEstablished: "1982",
         principalName: "Mal. Lawal Ibrahim Kurfi",
+        vicePrincipalName: "Mal. Musa Haruna",
         currentSession: "2025/2026",
         currentTerm: "3rd Term",
+        termStartDate: "2026-04-27",
+        termEndDate: "2026-07-24",
+        defaultDaysOpened: 62,
         nextTermBegins: "14th September 2026",
         passThreshold: 45,
+        caWeight: 40,
+        examWeight: 60,
+        announcement: "All teachers are reminded to finalize 3rd-term CA and examination scores before closing week. Report cards will be issued immediately after approval.",
         adminUsername: "ADMIN",
         adminPin: "GPSS2026",
         adminAccounts: [
           { username: "UMAR KURFI", pin: "usr754" }
         ]
       };
+    }
+
+    function buildSeedStaff() {
+      return [
+        {
+          id: "stf_1",
+          staffId: "GPSS/STF/001",
+          name: "Mal. Lawal Ibrahim Kurfi",
+          gender: "Male",
+          role: "Principal",
+          department: "Administration",
+          qualification: "M.Ed",
+          phone: "0803 400 1001",
+          email: "principal@gpsskurfi.edu.ng",
+          dateEmployed: "2010-09-01",
+          status: "Active",
+          assignedClass: "",
+          assignedSubjects: [],
+          pin: "1111"
+        },
+        {
+          id: "stf_2",
+          staffId: "GPSS/STF/002",
+          name: "Mal. Musa Haruna",
+          gender: "Male",
+          role: "Vice Principal",
+          department: "Administration",
+          qualification: "B.Ed",
+          phone: "0806 400 1002",
+          email: "vp@gpsskurfi.edu.ng",
+          dateEmployed: "2014-01-15",
+          status: "Active",
+          assignedClass: "",
+          assignedSubjects: ["Civic Education", "Social Studies"],
+          pin: "2222"
+        },
+        {
+          id: "stf_3",
+          staffId: "GPSS/STF/003",
+          name: "Mal. Sani Bello",
+          gender: "Male",
+          role: "Form Master",
+          department: "Mathematics & Computing",
+          qualification: "B.Sc (Ed)",
+          phone: "0803 400 1003",
+          email: "sani.bello@gpsskurfi.edu.ng",
+          dateEmployed: "2018-09-10",
+          status: "Active",
+          assignedClass: "JSS1",
+          assignedSubjects: ["Mathematics", "Computer Studies"],
+          pin: "3333"
+        },
+        {
+          id: "stf_4",
+          staffId: "GPSS/STF/004",
+          name: "Hajiya Fatima Abdullahi",
+          gender: "Female",
+          role: "Form Master",
+          department: "Languages",
+          qualification: "B.A (Ed)",
+          phone: "0812 400 1004",
+          email: "fatima.a@gpsskurfi.edu.ng",
+          dateEmployed: "2019-03-04",
+          status: "Active",
+          assignedClass: "JSS2",
+          assignedSubjects: ["English Language", "Hausa Language"],
+          pin: "4444"
+        },
+        {
+          id: "stf_5",
+          staffId: "GPSS/STF/005",
+          name: "Mal. Ibrahim Danjuma",
+          gender: "Male",
+          role: "Exam Officer",
+          department: "Sciences",
+          qualification: "B.Sc (Ed)",
+          phone: "0805 400 1005",
+          email: "ibrahim.d@gpsskurfi.edu.ng",
+          dateEmployed: "2017-05-20",
+          status: "Active",
+          assignedClass: "JSS3",
+          assignedSubjects: ["Basic Science", "Physics", "Chemistry"],
+          pin: "5555"
+        },
+        {
+          id: "stf_6",
+          staffId: "GPSS/STF/006",
+          name: "Hajiya Zainab Yusuf",
+          gender: "Female",
+          role: "Form Master",
+          department: "Sciences",
+          qualification: "NCE / B.Ed",
+          phone: "0809 400 1006",
+          email: "zainab.y@gpsskurfi.edu.ng",
+          dateEmployed: "2021-01-11",
+          status: "Active",
+          assignedClass: "SSS3",
+          assignedSubjects: ["Biology", "Agricultural Science"],
+          pin: "6666"
+        }
+      ];
     }
 
     function scorePair(base, spread, seed) {
@@ -1928,6 +2122,7 @@
           createdAt: "2025-09-08T08:00:00.000Z",
           promotionHistory: []
         })),
+        staff: buildSeedStaff(),
         results,
         remarks,
         promotionBatches: [],
@@ -1942,19 +2137,23 @@
     db = loadDatabase();
 
     let sessionAuth = {
-      role: null,        // "admin" | "student" | "parent" | null
-      studentId: null
+      role: null,        // "admin" | "staff" | "student" | "parent" | null
+      studentId: null,
+      staffId: null
     };
 
     let ui = {
-      loginTab: "admin", // "admin" | "student" | "parent"
+      loginTab: "admin", // "admin" | "staff" | "student" | "parent"
       loginError: "",
       loginInfo: "",
       sidebarOpen: false,
-      adminTab: "overview", // "overview" | "students" | "scores" | "broadsheet" | "promotion" | "backup"
+      adminTab: "overview", // "overview" | "students" | "staff" | "scores" | "broadsheet" | "promotion" | "settings" | "backup" | "report"
       studentSearch: "",
       studentClassFilter: "ALL",
       studentGenderFilter: "ALL",
+      staffSearch: "",
+      staffRoleFilter: "ALL",
+      staffStatusFilter: "ALL",
       scoreSession: db.settings.currentSession,
       scoreTerm: db.settings.currentTerm,
       scoreClass: "JSS1",
@@ -1968,6 +2167,11 @@
       promoTargetSession: nextSessionLabel(db.settings.currentSession),
       promoBasis: "term3", // "term3" | "annual"
       promoOverrides: {},  // { [studentId]: "promote" | "repeat" }
+      staffPortalTab: "overview", // "overview" | "scores" | "class" | "broadsheet" | "profile" | "report"
+      staffScoreClass: "JSS1",
+      staffScoreSubject: db.subjects.JSS[0] || "English Language",
+      staffClassSelected: "JSS1",
+      staffReportStudentId: null,
       studentPortalTab: "results", // "results" | "report"
       parentPortalTab: "summary",  // "summary" | "report"
       portalSession: db.settings.currentSession,
@@ -2033,6 +2237,22 @@
           createdAt: s.createdAt || new Date().toISOString(),
           promotionHistory: Array.isArray(s.promotionHistory) ? s.promotionHistory : []
         })) : [],
+        staff: Array.isArray(raw.staff) ? raw.staff.map((t) => ({
+          id: t.id || uid("stf"),
+          staffId: String(t.staffId || "").trim(),
+          name: String(t.name || "").trim(),
+          gender: t.gender === "Female" ? "Female" : "Male",
+          role: STAFF_ROLES.includes(t.role) ? t.role : "Subject Teacher",
+          department: STAFF_DEPARTMENTS.includes(t.department) ? t.department : "General Studies",
+          qualification: String(t.qualification || "").trim(),
+          phone: String(t.phone || "").trim(),
+          email: String(t.email || "").trim(),
+          dateEmployed: String(t.dateEmployed || "").trim(),
+          status: ["Active", "On Leave", "Inactive"].includes(t.status) ? t.status : "Active",
+          assignedClass: CLASSES.includes(t.assignedClass) ? t.assignedClass : "",
+          assignedSubjects: Array.isArray(t.assignedSubjects) ? t.assignedSubjects.map(String) : [],
+          pin: String(t.pin || "1234").trim()
+        })) : buildSeedStaff(),
         results: raw.results && typeof raw.results === "object" ? raw.results : {},
         remarks: raw.remarks && typeof raw.remarks === "object" ? raw.remarks : {},
         promotionBatches: Array.isArray(raw.promotionBatches) ? raw.promotionBatches : [],
@@ -2371,6 +2591,32 @@
       return db.students.find((s) =>
         s.admissionNo.trim().toLowerCase() === admNorm && String(s.pin).trim() === pinNorm
       ) || null;
+    }
+
+    function suggestNextStaffId() {
+      let maxNum = db.staff.length;
+      db.staff.forEach((t) => {
+        const m = /(\d+)$/.exec(t.staffId || "");
+        if (m) maxNum = Math.max(maxNum, parseInt(m[1], 10));
+      });
+      return `GPSS/STF/${String(maxNum + 1).padStart(3, "0")}`;
+    }
+
+    function findStaffByCreds(staffId, pin) {
+      const idNorm = String(staffId || "").trim().toLowerCase();
+      const pinNorm = String(pin || "").trim();
+      if (!idNorm || !pinNorm) return null;
+      return (db.staff || []).find((t) =>
+        t.staffId.trim().toLowerCase() === idNorm && String(t.pin).trim() === pinNorm
+      ) || null;
+    }
+
+    function allUniqueSubjects() {
+      return Array.from(new Set([...(db.subjects.JSS || []), ...(db.subjects.SSS || [])]));
+    }
+
+    function staffHasLeadershipAccess(staffMember) {
+      return Boolean(staffMember && ["Principal", "Vice Principal", "Exam Officer"].includes(staffMember.role));
     }
 
     function availableSessions() {
@@ -2859,6 +3105,11 @@
         bindAdminEvents();
         return;
       }
+      if (sessionAuth.role === "staff") {
+        app.innerHTML = renderStaffPortal();
+        bindStaffPortalEvents();
+        return;
+      }
       if (sessionAuth.role === "student") {
         app.innerHTML = renderStudentPortal();
         bindStudentPortalEvents();
@@ -2901,6 +3152,28 @@
               <button type="button" class="quick-fill-btn" id="quick-fill-admin">Fill Admin Credentials</button>
               <button type="button" class="quick-fill-btn" id="btn-download-html-login">Save Offline Copy (.html)</button>
             </div>
+          </div>
+        `;
+      } else if (tab === "staff") {
+        const sampleStaff = (db.staff || []).find((t) => t.role === "Form Master") || (db.staff || [])[0];
+        formBody = `
+          <form id="login-form" class="login-form" novalidate>
+            <div class="field">
+              <label for="login-staff-id">Staff ID</label>
+              <input id="login-staff-id" class="input mono" type="text" placeholder="e.g. GPSS/STF/003" required />
+            </div>
+            <div class="field">
+              <label for="login-staff-pin">Staff Portal PIN</label>
+              <input id="login-staff-pin" class="input mono" type="password" inputmode="numeric" placeholder="Enter 4-digit PIN" required />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Sign In to Staff Portal</button>
+          </form>
+          <div class="login-divider"></div>
+          <div class="login-helper">
+            ${sampleStaff
+              ? `Sample staff: <span class="mono" style="color:var(--green-900);font-weight:600;">${esc(sampleStaff.staffId)}</span> (${esc(sampleStaff.name)}, ${esc(sampleStaff.role)}) &middot; PIN <span class="mono" style="color:var(--green-900);font-weight:600;">${esc(sampleStaff.pin)}</span>`
+              : `No staff registered yet. Sign in as School / Admin to register staff members.`}
+            ${sampleStaff ? `<div class="login-helper-actions"><button type="button" class="quick-fill-btn" id="quick-fill-staff">Fill Sample Staff</button></div>` : ""}
           </div>
         `;
       } else if (tab === "student") {
@@ -2964,11 +3237,15 @@
 
       const tabTitle = tab === "admin"
         ? "School Administration"
+        : tab === "staff"
+        ? "Staff Portal"
         : tab === "student"
         ? "Student Portal"
         : "Parent Portal";
       const tabSub = tab === "admin"
-        ? "Manage students, enter CA & Exam scores, run 3rd-term promotions, and export backups."
+        ? "Manage students, staff, school settings, CA & Exam scores, promotions, and backups."
+        : tab === "staff"
+        ? "Record assigned subject scores, manage form class remarks & attendance, and print broadsheets."
         : tab === "student"
         ? "Sign in with your Admission Number and PIN to check results and print your A4 report card."
         : "Monitor your child's progress, sync offline school snapshots, and view remarks.";
@@ -3026,7 +3303,8 @@
               <p class="login-card-sub">${tabSub}</p>
 
               <div class="role-tabs" role="tablist" aria-label="Select portal role">
-                <button type="button" role="tab" aria-selected="${tab === "admin"}" class="role-tab ${tab === "admin" ? "active" : ""}" data-login-tab="admin">School / Admin</button>
+                <button type="button" role="tab" aria-selected="${tab === "admin"}" class="role-tab ${tab === "admin" ? "active" : ""}" data-login-tab="admin">Admin</button>
+                <button type="button" role="tab" aria-selected="${tab === "staff"}" class="role-tab ${tab === "staff" ? "active" : ""}" data-login-tab="staff">Staff</button>
                 <button type="button" role="tab" aria-selected="${tab === "student"}" class="role-tab ${tab === "student" ? "active" : ""}" data-login-tab="student">Student</button>
                 <button type="button" role="tab" aria-selected="${tab === "parent"}" class="role-tab ${tab === "parent" ? "active" : ""}" data-login-tab="parent">Parent</button>
               </div>
@@ -3065,6 +3343,15 @@
       const saveHtml = document.getElementById("btn-download-html-login");
       if (saveHtml) {
         saveHtml.addEventListener("click", downloadOfflineHTML);
+      }
+
+      const fillStaff = document.getElementById("quick-fill-staff");
+      const sampleStaffBtn = (db.staff || []).find((t) => t.role === "Form Master") || (db.staff || [])[0];
+      if (fillStaff && sampleStaffBtn) {
+        fillStaff.addEventListener("click", () => {
+          document.getElementById("login-staff-id").value = sampleStaffBtn.staffId;
+          document.getElementById("login-staff-pin").value = sampleStaffBtn.pin;
+        });
       }
 
       const fillStudent = document.getElementById("quick-fill-student");
@@ -3141,6 +3428,31 @@
               ui.loginError = "Invalid Admin ID or passcode. Check the default credentials shown below.";
               render();
             }
+          } else if (ui.loginTab === "staff") {
+            const sid = document.getElementById("login-staff-id").value;
+            const pin = document.getElementById("login-staff-pin").value;
+            const staffMember = findStaffByCreds(sid, pin);
+            if (!staffMember) {
+              ui.loginError = "No staff member matched that Staff ID and PIN.";
+              render();
+              return;
+            }
+            if (staffMember.status === "Inactive") {
+              ui.loginError = "This staff account is currently marked Inactive. Contact the school administrator.";
+              render();
+              return;
+            }
+            sessionAuth = { role: "staff", studentId: null, staffId: staffMember.id };
+            ui.staffPortalTab = "overview";
+            ui.portalSession = db.settings.currentSession;
+            ui.portalTerm = db.settings.currentTerm;
+            ui.staffClassSelected = staffMember.assignedClass || "JSS1";
+            ui.staffScoreClass = staffMember.assignedClass || "JSS1";
+            const allowedSubs = staffHasLeadershipAccess(staffMember)
+              ? subjectsForClass(ui.staffScoreClass)
+              : (staffMember.assignedSubjects && staffMember.assignedSubjects.length ? staffMember.assignedSubjects : subjectsForClass(ui.staffScoreClass));
+            ui.staffScoreSubject = allowedSubs[0] || subjectsForClass(ui.staffScoreClass)[0] || "English Language";
+            render();
           } else if (ui.loginTab === "student") {
             const adm = document.getElementById("login-adm").value;
             const pin = document.getElementById("login-pin").value;
@@ -3181,29 +3493,35 @@
       const navItems = [
         { id: "overview",   label: "Overview",           icon: ICONS.dashboard },
         { id: "students",   label: "Students",           icon: ICONS.users },
+        { id: "staff",      label: "Staff Registry",     icon: ICONS.staff },
         { id: "scores",     label: "Scores Entry",       icon: ICONS.edit },
         { id: "broadsheet", label: "Broadsheet & Ranks", icon: ICONS.table },
         { id: "promotion",  label: "Promotion Engine",   icon: ICONS.award },
-        { id: "backup",     label: "Backup & Settings",  icon: ICONS.database }
+        { id: "settings",   label: "School Settings",    icon: ICONS.settings },
+        { id: "backup",     label: "Backup & Data",      icon: ICONS.database }
       ];
 
       const activeTitleMap = {
         overview: "School Overview",
         students: "Student Registry",
+        staff: "Staff Registration & Directory",
         scores: "CA & Exam Scores Entry",
         broadsheet: "Class Broadsheet & Rankings",
         promotion: "3rd-Term Promotion Engine",
-        backup: "Backup, Snapshots & Settings",
+        settings: "School Settings & Configuration",
+        backup: "Backup, Snapshots & Data",
         report: "Student A4 Report Card"
       };
 
       let bodyContent = "";
       if (ui.adminTab === "overview") bodyContent = renderAdminOverview();
       else if (ui.adminTab === "students") bodyContent = renderAdminStudents();
+      else if (ui.adminTab === "staff") bodyContent = renderAdminStaff();
       else if (ui.adminTab === "scores") bodyContent = renderAdminScores();
       else if (ui.adminTab === "broadsheet") bodyContent = renderAdminBroadsheet();
       else if (ui.adminTab === "promotion") bodyContent = renderAdminPromotion();
-      else if (ui.adminTab === "backup") bodyContent = renderAdminBackupSettings();
+      else if (ui.adminTab === "settings") bodyContent = renderAdminSettings();
+      else if (ui.adminTab === "backup") bodyContent = renderAdminBackup();
       else if (ui.adminTab === "report") bodyContent = renderAdminReportPreview();
 
       return `
@@ -3369,9 +3687,9 @@
             </div>
             <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;">
               <button type="button" class="btn btn-secondary" id="qa-register">${ICONS.plus} Register Student</button>
+              <button type="button" class="btn btn-secondary" data-admin-nav="staff">${ICONS.staff} Manage Staff (${(db.staff || []).length})</button>
               <button type="button" class="btn btn-secondary" data-admin-nav="scores">${ICONS.edit} Record Scores</button>
-              <button type="button" class="btn btn-secondary" id="qa-export-backup">${ICONS.download} Master Backup</button>
-              <button type="button" class="btn btn-secondary" id="qa-download-html">${ICONS.download} Offline HTML</button>
+              <button type="button" class="btn btn-secondary" data-admin-nav="settings">${ICONS.settings} School Settings</button>
             </div>
           </div>
 
@@ -3381,7 +3699,7 @@
                 <h2 class="panel-title">School Profile &amp; Grading Scale</h2>
                 <p class="panel-sub">${esc(db.settings.address)}</p>
               </div>
-              <button type="button" class="btn btn-ghost btn-sm" data-admin-nav="backup">Edit</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-admin-nav="settings">Edit</button>
             </div>
             <div style="font-size:13px;color:var(--ink-secondary);line-height:1.65;">
               <div><strong>Principal:</strong> ${esc(db.settings.principalName)}</div>
@@ -4096,61 +4414,325 @@
       `;
     }
 
-    /* ---------- ADMIN: BACKUP, SNAPSHOT & SETTINGS ---------- */
-    function renderAdminBackupSettings() {
-      const storageBytes = (() => {
-        try { return (localStorage.getItem(STORAGE_KEY) || "").length; } catch { return 0; }
-      })();
-      const storageKB = (storageBytes / 1024).toFixed(1);
+    /* ---------- ADMIN: STAFF REGISTRY & MANAGEMENT ---------- */
+    function renderAdminStaff() {
+      const q = ui.staffSearch.trim().toLowerCase();
+      const filtered = (db.staff || []).filter((t) => {
+        if (ui.staffRoleFilter !== "ALL" && t.role !== ui.staffRoleFilter) return false;
+        if (ui.staffStatusFilter !== "ALL" && t.status !== ui.staffStatusFilter) return false;
+        if (q && !t.name.toLowerCase().includes(q) && !t.staffId.toLowerCase().includes(q) && !(t.department || "").toLowerCase().includes(q)) return false;
+        return true;
+      }).sort((a, b) => a.staffId.localeCompare(b.staffId));
+
+      const activeCount = (db.staff || []).filter((t) => t.status === "Active").length;
+      const formMasterCount = (db.staff || []).filter((t) => Boolean(t.assignedClass)).length;
+      const leaveCount = (db.staff || []).filter((t) => t.status === "On Leave").length;
 
       return `
-        <section class="split-grid">
-          <div class="panel">
-            <h2 class="panel-title">Master Backup (.json)</h2>
-            <p class="panel-sub" style="margin-bottom:16px;">Full archive of settings, admin credentials, subjects, students, scores, remarks, and promotion history. Current local size: ${storageKB} KB.</p>
-            <div style="display:flex;flex-wrap:wrap;gap:10px;">
-              <button type="button" class="btn btn-primary" id="btn-export-master">${ICONS.download} Export Master Backup</button>
-              <label class="btn btn-secondary" style="cursor:pointer;">
-                ${ICONS.upload} Import Master Backup
-                <input type="file" id="input-import-master" accept=".json,application/json" class="sr-only" />
-              </label>
-            </div>
-            <div class="login-divider"></div>
-            <h3 style="font-size:14px;font-weight:700;color:var(--green-950);margin:0 0 6px 0;">Single-File Offline App Copy</h3>
-            <p style="font-size:12.5px;color:var(--ink-secondary);margin:0 0 12px 0;">Save a standalone HTML copy to carry on a USB flash drive or share across offline school computers.</p>
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-download-html-settings">${ICONS.download} Download Offline Portal (.html)</button>
+        <section class="kpi-grid no-print">
+          <div class="kpi-card">
+            <div class="kpi-label">Registered Staff</div>
+            <div class="kpi-value">${db.staff.length}</div>
+            <div class="kpi-meta">${activeCount} Active staff members</div>
           </div>
-
-          <div class="panel">
-            <h2 class="panel-title">Export Student Snapshot (.json)</h2>
-            <p class="panel-sub" style="margin-bottom:16px;">Generate an offline snapshot file (excluding admin passcode) for parents and students to import inside the Parent Portal.</p>
-            <div class="field" style="margin-bottom:14px;">
-              <label for="snap-scope-select">Snapshot Scope</label>
-              <select id="snap-scope-select" class="select">
-                <option value="ALL">All Students (${db.students.length} records)</option>
-                ${ALL_CLASSES_FILTER.map((c) => {
-                  const cnt = db.students.filter((s) => s.currentClass === c).length;
-                  return `<option value="${c}">Class ${c} (${cnt} students)</option>`;
-                }).join("")}
-                ${db.students.map((s) => `<option value="${s.id}">Single Student — ${esc(s.admissionNo)} (${esc(s.name)})</option>`).join("")}
-              </select>
-            </div>
-            <button type="button" class="btn btn-gold" id="btn-export-snapshot">${ICONS.download} Export Student Snapshot JSON</button>
+          <div class="kpi-card">
+            <div class="kpi-label">Form Masters Assigned</div>
+            <div class="kpi-value">${formMasterCount}</div>
+            <div class="kpi-meta">Across ${CLASSES.length} active classes</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">On Leave</div>
+            <div class="kpi-value">${leaveCount}</div>
+            <div class="kpi-meta">Temporary absence</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Principal / VP</div>
+            <div class="kpi-value">${db.staff.filter((t) => t.role === "Principal" || t.role === "Vice Principal").length}</div>
+            <div class="kpi-meta">Leadership accounts</div>
           </div>
         </section>
 
+        <section class="toolbar no-print">
+          <div class="field field-grow">
+            <label for="stf-search">Search Staff</label>
+            <input id="stf-search" class="input" type="search" placeholder="Search by name, Staff ID, or department..." value="${esc(ui.staffSearch)}" />
+          </div>
+          <div class="field">
+            <label for="stf-role-filter">Role</label>
+            <select id="stf-role-filter" class="select">
+              <option value="ALL" ${ui.staffRoleFilter === "ALL" ? "selected" : ""}>All Roles</option>
+              ${STAFF_ROLES.map((r) => `<option value="${esc(r)}" ${ui.staffRoleFilter === r ? "selected" : ""}>${esc(r)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="field">
+            <label for="stf-status-filter">Status</label>
+            <select id="stf-status-filter" class="select">
+              <option value="ALL" ${ui.staffStatusFilter === "ALL" ? "selected" : ""}>All Status</option>
+              <option value="Active" ${ui.staffStatusFilter === "Active" ? "selected" : ""}>Active</option>
+              <option value="On Leave" ${ui.staffStatusFilter === "On Leave" ? "selected" : ""}>On Leave</option>
+              <option value="Inactive" ${ui.staffStatusFilter === "Inactive" ? "selected" : ""}>Inactive</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-secondary" id="print-staff-btn">${ICONS.printer} Print List</button>
+          <button type="button" class="btn btn-primary" id="btn-open-add-staff">${ICONS.plus} Register Staff</button>
+        </section>
+
+        <section class="panel print-broadsheet-target">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Staff Directory (${filtered.length})</h2>
+              <p class="panel-sub">${esc(db.settings.schoolName)} &middot; Staff sign in via the Staff Portal using their Staff ID and PIN</p>
+            </div>
+          </div>
+
+          ${filtered.length === 0 ? `
+            <div class="empty-state">
+              <h3>No staff records found</h3>
+              <p>${db.staff.length === 0 ? "Register your teachers, form masters, and school officers so they can sign into the Staff Portal." : "Try adjusting your search or filters."}</p>
+              ${db.staff.length === 0 ? `<button type="button" class="btn btn-primary" id="empty-add-stf-btn">${ICONS.plus} Register First Staff</button>` : ""}
+            </div>
+          ` : `
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Staff ID</th>
+                    <th>Full Name</th>
+                    <th>Role / Designation</th>
+                    <th>Department</th>
+                    <th>Form Class</th>
+                    <th>Subjects Assigned</th>
+                    <th>Portal PIN</th>
+                    <th>Status</th>
+                    <th class="center no-print">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${filtered.map((t) => {
+                    const stCls = t.status === "Active" ? "text-ok" : t.status === "On Leave" ? "text-warn" : "text-danger";
+                    const subsSummary = t.assignedSubjects && t.assignedSubjects.length
+                      ? (t.assignedSubjects.length <= 2 ? t.assignedSubjects.join(", ") : `${t.assignedSubjects.slice(0, 2).join(", ")} +${t.assignedSubjects.length - 2}`)
+                      : (staffHasLeadershipAccess(t) ? "All (Leadership)" : "—");
+                    return `
+                      <tr>
+                        <td class="mono" style="font-weight:600;">${esc(t.staffId)}</td>
+                        <td>
+                          <div style="font-weight:600;color:var(--green-950);">${esc(t.name)}</div>
+                          <div style="font-size:12px;color:var(--ink-muted);">${esc(t.qualification || "")}${t.phone ? " · " + esc(t.phone) : ""}</div>
+                        </td>
+                        <td>${esc(t.role)}</td>
+                        <td>${esc(t.department)}</td>
+                        <td>${t.assignedClass ? esc(t.assignedClass) : "—"}</td>
+                        <td style="max-width:190px;font-size:12.5px;color:var(--ink-secondary);" title="${esc((t.assignedSubjects || []).join(", "))}">${esc(subsSummary)}</td>
+                        <td class="mono">${esc(t.pin)}</td>
+                        <td class="${stCls}">${esc(t.status)}</td>
+                        <td class="center no-print">
+                          <div class="row-actions">
+                            <button type="button" class="btn btn-ghost btn-sm" data-edit-staff="${t.id}">Edit</button>
+                            <button type="button" class="btn btn-ghost btn-sm text-danger" data-delete-staff="${t.id}">Delete</button>
+                          </div>
+                        </td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    function openStaffModal(existing) {
+      const isEdit = Boolean(existing);
+      const t = existing || {
+        staffId: suggestNextStaffId(),
+        name: "",
+        gender: "Male",
+        role: "Subject Teacher",
+        department: "Sciences",
+        qualification: "B.Ed",
+        phone: "",
+        email: "",
+        dateEmployed: new Date().toISOString().slice(0, 10),
+        status: "Active",
+        assignedClass: "",
+        assignedSubjects: [],
+        pin: randomPin()
+      };
+      const allSubs = allUniqueSubjects();
+      const selectedSubs = new Set(t.assignedSubjects || []);
+
+      openModal({
+        title: isEdit ? `Edit Staff — ${existing.staffId}` : "Register New Staff Member",
+        wide: true,
+        bodyHTML: `
+          <form id="staff-modal-form" class="form-grid-3" novalidate>
+            <div class="field">
+              <label for="m-stf-id">Staff ID *</label>
+              <input id="m-stf-id" class="input mono" type="text" required value="${esc(t.staffId)}" placeholder="e.g. GPSS/STF/007" />
+            </div>
+            <div class="field">
+              <label for="m-stf-pin">Staff Portal PIN *</label>
+              <div style="display:flex;gap:8px;">
+                <input id="m-stf-pin" class="input mono" type="text" required value="${esc(t.pin)}" placeholder="4-6 digits" />
+                <button type="button" class="btn btn-secondary btn-sm" id="m-stf-gen-pin">Generate</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="m-stf-status">Employment Status</label>
+              <select id="m-stf-status" class="select">
+                <option value="Active" ${t.status === "Active" ? "selected" : ""}>Active</option>
+                <option value="On Leave" ${t.status === "On Leave" ? "selected" : ""}>On Leave</option>
+                <option value="Inactive" ${t.status === "Inactive" ? "selected" : ""}>Inactive</option>
+              </select>
+            </div>
+            <div class="field span-full">
+              <label for="m-stf-name">Full Name *</label>
+              <input id="m-stf-name" class="input" type="text" required value="${esc(t.name)}" placeholder="e.g. Mal. Abubakar Sani" />
+            </div>
+            <div class="field">
+              <label for="m-stf-gender">Gender</label>
+              <select id="m-stf-gender" class="select">
+                <option value="Male" ${t.gender === "Male" ? "selected" : ""}>Male</option>
+                <option value="Female" ${t.gender === "Female" ? "selected" : ""}>Female</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="m-stf-role">Role / Designation</label>
+              <select id="m-stf-role" class="select">
+                ${STAFF_ROLES.map((r) => `<option value="${esc(r)}" ${t.role === r ? "selected" : ""}>${esc(r)}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field">
+              <label for="m-stf-dept">Department</label>
+              <select id="m-stf-dept" class="select">
+                ${STAFF_DEPARTMENTS.map((d) => `<option value="${esc(d)}" ${t.department === d ? "selected" : ""}>${esc(d)}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field">
+              <label for="m-stf-qual">Qualification</label>
+              <input id="m-stf-qual" class="input" type="text" value="${esc(t.qualification || "")}" placeholder="e.g. B.Sc (Ed), NCE, M.Ed" />
+            </div>
+            <div class="field">
+              <label for="m-stf-phone">Phone Number</label>
+              <input id="m-stf-phone" class="input" type="tel" value="${esc(t.phone || "")}" placeholder="e.g. 0803 000 0000" />
+            </div>
+            <div class="field">
+              <label for="m-stf-date">Date Employed</label>
+              <input id="m-stf-date" class="input" type="date" value="${esc(t.dateEmployed || "")}" />
+            </div>
+            <div class="field">
+              <label for="m-stf-email">Email Address</label>
+              <input id="m-stf-email" class="input" type="email" value="${esc(t.email || "")}" placeholder="Optional" />
+            </div>
+            <div class="field">
+              <label for="m-stf-class">Assigned Form Class</label>
+              <select id="m-stf-class" class="select">
+                <option value="" ${!t.assignedClass ? "selected" : ""}>None</option>
+                ${CLASSES.map((c) => `<option value="${c}" ${t.assignedClass === c ? "selected" : ""}>${c}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field span-full">
+              <label>Assigned Subjects (check subjects taught in Staff Portal)</label>
+              <div class="subject-check-grid">
+                ${allSubs.map((sub) => `
+                  <label class="subject-check-item">
+                    <input type="checkbox" name="m-stf-sub" value="${esc(sub)}" ${selectedSubs.has(sub) ? "checked" : ""} />
+                    <span>${esc(sub)}</span>
+                  </label>
+                `).join("")}
+              </div>
+            </div>
+            <div id="m-stf-err" class="login-error span-full hidden"></div>
+          </form>
+        `,
+        footerHTML: `
+          <button type="button" class="btn btn-secondary" id="m-stf-cancel">Cancel</button>
+          <button type="button" class="btn btn-primary" id="m-stf-save">${isEdit ? "Save Changes" : "Register Staff"}</button>
+        `
+      });
+
+      document.getElementById("m-stf-gen-pin").addEventListener("click", () => {
+        document.getElementById("m-stf-pin").value = randomPin();
+      });
+      document.getElementById("m-stf-cancel").addEventListener("click", closeModal);
+      document.getElementById("m-stf-save").addEventListener("click", () => {
+        const staffId = document.getElementById("m-stf-id").value.trim();
+        const pin = document.getElementById("m-stf-pin").value.trim();
+        const name = document.getElementById("m-stf-name").value.trim();
+        const gender = document.getElementById("m-stf-gender").value;
+        const role = document.getElementById("m-stf-role").value;
+        const department = document.getElementById("m-stf-dept").value;
+        const qualification = document.getElementById("m-stf-qual").value.trim();
+        const phone = document.getElementById("m-stf-phone").value.trim();
+        const email = document.getElementById("m-stf-email").value.trim();
+        const dateEmployed = document.getElementById("m-stf-date").value;
+        const status = document.getElementById("m-stf-status").value;
+        const assignedClass = document.getElementById("m-stf-class").value;
+        const assignedSubjects = Array.from(document.querySelectorAll('input[name="m-stf-sub"]:checked')).map((cb) => cb.value);
+        const errBox = document.getElementById("m-stf-err");
+
+        if (!staffId || !name || !pin) {
+          errBox.textContent = "Staff ID, Full Name, and Portal PIN are required.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        const dup = db.staff.find((x) =>
+          x.staffId.trim().toLowerCase() === staffId.toLowerCase() && (!existing || x.id !== existing.id)
+        );
+        if (dup) {
+          errBox.textContent = `Staff ID "${staffId}" is already assigned to ${dup.name}.`;
+          errBox.classList.remove("hidden");
+          return;
+        }
+
+        if (isEdit) {
+          Object.assign(existing, { staffId, name, gender, role, department, qualification, phone, email, dateEmployed, status, assignedClass, assignedSubjects, pin });
+          toast(`Updated staff record for ${name}.`);
+        } else {
+          db.staff.push({
+            id: uid("stf"),
+            staffId, name, gender, role, department, qualification, phone, email, dateEmployed, status, assignedClass, assignedSubjects, pin
+          });
+          toast(`Registered staff member ${name} (${staffId}).`);
+        }
+        db.isDemoData = false;
+        saveDatabase();
+        closeModal();
+        render();
+      });
+    }
+
+    /* ---------- ADMIN: SCHOOL SETTINGS ---------- */
+    function renderAdminSettings() {
+      const adminList = [
+        { source: "primary", username: db.settings.adminUsername, pin: db.settings.adminPin },
+        ...(Array.isArray(db.settings.adminAccounts) ? db.settings.adminAccounts.map((a, idx) => ({ source: "extra", idx, ...a })) : [])
+      ];
+
+      return `
         <section class="panel">
-          <h2 class="panel-title" style="margin-bottom:16px;">School Profile &amp; Academic Configuration</h2>
+          <h2 class="panel-title" style="margin-bottom:4px;">School Identity &amp; Academic Calendar</h2>
+          <p class="panel-sub" style="margin-bottom:18px;">Displayed on A4 Report Cards, Broadsheets, Staff Portal, Student Portal, and Parent Portal.</p>
           <form id="settings-form" class="form-grid-3" novalidate>
             <div class="field span-full">
               <label for="set-school-name">School Name</label>
               <input id="set-school-name" class="input" type="text" value="${esc(db.settings.schoolName)}" />
             </div>
             <div class="field">
-              <label for="set-ministry">Ministry / Header Line</label>
+              <label for="set-ministry">Ministry / Board Line</label>
               <input id="set-ministry" class="input" type="text" value="${esc(db.settings.ministryLine)}" />
             </div>
             <div class="field">
+              <label for="set-school-code">School Code / EMIS No.</label>
+              <input id="set-school-code" class="input mono" type="text" value="${esc(db.settings.schoolCode || "")}" placeholder="e.g. KT-KRF-GPSS-01" />
+            </div>
+            <div class="field">
+              <label for="set-established">Year Established</label>
+              <input id="set-established" class="input tabular" type="text" value="${esc(db.settings.yearEstablished || "")}" placeholder="e.g. 1982" />
+            </div>
+            <div class="field span-full">
               <label for="set-address">School Address</label>
               <input id="set-address" class="input" type="text" value="${esc(db.settings.address)}" />
             </div>
@@ -4159,8 +4741,20 @@
               <input id="set-motto" class="input" type="text" value="${esc(db.settings.motto)}" />
             </div>
             <div class="field">
+              <label for="set-phone">Official School Phone</label>
+              <input id="set-phone" class="input" type="tel" value="${esc(db.settings.schoolPhone || "")}" />
+            </div>
+            <div class="field">
+              <label for="set-email">Official School Email</label>
+              <input id="set-email" class="input" type="email" value="${esc(db.settings.schoolEmail || "")}" />
+            </div>
+            <div class="field">
               <label for="set-principal">Principal's Name</label>
               <input id="set-principal" class="input" type="text" value="${esc(db.settings.principalName)}" />
+            </div>
+            <div class="field">
+              <label for="set-vp">Vice Principal's Name</label>
+              <input id="set-vp" class="input" type="text" value="${esc(db.settings.vicePrincipalName || "")}" />
             </div>
             <div class="field">
               <label for="set-session">Active Academic Session</label>
@@ -4173,24 +4767,71 @@
               </select>
             </div>
             <div class="field">
+              <label for="set-term-start">Term Start Date</label>
+              <input id="set-term-start" class="input" type="date" value="${esc(db.settings.termStartDate || "")}" />
+            </div>
+            <div class="field">
+              <label for="set-term-end">Term Closing Date</label>
+              <input id="set-term-end" class="input" type="date" value="${esc(db.settings.termEndDate || "")}" />
+            </div>
+            <div class="field">
               <label for="set-resumption">Next Term Resumption Date</label>
               <input id="set-resumption" class="input" type="text" value="${esc(db.settings.nextTermBegins)}" />
+            </div>
+            <div class="field">
+              <label for="set-days-opened">Default School Days Opened</label>
+              <input id="set-days-opened" class="input tabular" type="number" min="1" max="150" value="${db.settings.defaultDaysOpened || 62}" />
             </div>
             <div class="field">
               <label for="set-threshold">Promotion Pass Threshold (%)</label>
               <input id="set-threshold" class="input tabular" type="number" min="1" max="100" value="${db.settings.passThreshold}" />
             </div>
-            <div class="field">
-              <label for="set-admin-user">Admin Login ID</label>
-              <input id="set-admin-user" class="input mono" type="text" value="${esc(db.settings.adminUsername)}" />
-            </div>
-            <div class="field">
-              <label for="set-admin-pin">Admin Passcode</label>
-              <input id="set-admin-pin" class="input mono" type="text" value="${esc(db.settings.adminPin)}" />
+            <div class="field span-full">
+              <label for="set-announcement">School Announcement / Notice Board (shown across Staff, Student &amp; Parent portals)</label>
+              <textarea id="set-announcement" class="textarea" placeholder="Enter school announcement or closing week reminder...">${esc(db.settings.announcement || "")}</textarea>
             </div>
             <div class="span-full" style="display:flex;justify-content:flex-end;margin-top:4px;">
               <button type="submit" class="btn btn-primary">Save School Settings</button>
             </div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header" style="margin-bottom:14px;">
+            <div>
+              <h2 class="panel-title">Admin Portal Accounts</h2>
+              <p class="panel-sub">Manage all administrator login IDs and passcodes for this device.</p>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
+            ${adminList.map((a) => `
+              <div class="admin-account-row">
+                <div>
+                  <div style="font-size:11.5px;color:var(--ink-muted);font-weight:600;">${a.source === "primary" ? "Primary Admin ID" : "Additional Admin ID"}</div>
+                  <div class="mono" style="font-weight:700;color:var(--green-950);">${esc(a.username)}</div>
+                </div>
+                <div>
+                  <div style="font-size:11.5px;color:var(--ink-muted);font-weight:600;">Passcode</div>
+                  <div class="mono">${esc(a.pin)}</div>
+                </div>
+                <div class="row-actions">
+                  ${a.source === "extra"
+                    ? `<button type="button" class="btn btn-ghost btn-sm text-danger" data-del-admin-idx="${a.idx}">Remove</button>`
+                    : `<button type="button" class="btn btn-ghost btn-sm" id="btn-edit-primary-admin">Edit</button>`}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+          <form id="add-admin-account-form" class="form-grid-3" style="align-items:end;">
+            <div class="field">
+              <label for="new-admin-user">New Admin ID</label>
+              <input id="new-admin-user" class="input" type="text" placeholder="e.g. EXAM OFFICER" required />
+            </div>
+            <div class="field">
+              <label for="new-admin-pin">Passcode</label>
+              <input id="new-admin-pin" class="input mono" type="text" placeholder="Enter passcode" required />
+            </div>
+            <button type="submit" class="btn btn-secondary">${ICONS.plus} Add Admin Account</button>
           </form>
         </section>
 
@@ -4227,6 +4868,72 @@
               <input id="add-sss-sub-input" class="input" type="text" placeholder="Add SSS subject..." />
               <button type="submit" class="btn btn-secondary btn-sm">Add</button>
             </form>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title" style="margin-bottom:8px;">Grading Scale &amp; Assessment Weighting</h2>
+          <p class="panel-sub" style="margin-bottom:14px;">CA contributes 40% (0–40 marks) and Examination contributes 60% (0–60 marks). Promotion pass mark is ${db.settings.passThreshold}%.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th class="center">Grade</th><th class="center">Score Range</th><th>Descriptor</th></tr>
+              </thead>
+              <tbody>
+                ${GRADE_SCALE.map((g) => `
+                  <tr>
+                    <td class="center" style="font-weight:700;">${g.grade}</td>
+                    <td class="center tabular">${g.min} – ${g.max}</td>
+                    <td>${g.remark}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    /* ---------- ADMIN: BACKUP, SNAPSHOT & DATA ---------- */
+    function renderAdminBackup() {
+      const storageBytes = (() => {
+        try { return (localStorage.getItem(STORAGE_KEY) || "").length; } catch { return 0; }
+      })();
+      const storageKB = (storageBytes / 1024).toFixed(1);
+
+      return `
+        <section class="split-grid">
+          <div class="panel">
+            <h2 class="panel-title">Master Backup (.json)</h2>
+            <p class="panel-sub" style="margin-bottom:16px;">Full archive of school settings, admin credentials, staff directory, subjects, students, scores, remarks, and promotion history. Local size: ${storageKB} KB.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <button type="button" class="btn btn-primary" id="btn-export-master">${ICONS.download} Export Master Backup</button>
+              <label class="btn btn-secondary" style="cursor:pointer;">
+                ${ICONS.upload} Import Master Backup
+                <input type="file" id="input-import-master" accept=".json,application/json" class="sr-only" />
+              </label>
+            </div>
+            <div class="login-divider"></div>
+            <h3 style="font-size:14px;font-weight:700;color:var(--green-950);margin:0 0 6px 0;">Single-File Offline App Copy</h3>
+            <p style="font-size:12.5px;color:var(--ink-secondary);margin:0 0 12px 0;">Save a standalone HTML copy to carry on a USB flash drive or share across offline school computers.</p>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-download-html-settings">${ICONS.download} Download Offline Portal (.html)</button>
+          </div>
+
+          <div class="panel">
+            <h2 class="panel-title">Export Student Snapshot (.json)</h2>
+            <p class="panel-sub" style="margin-bottom:16px;">Generate an offline snapshot file (excluding admin passcodes and staff PINs) for parents and students to import inside the Parent Portal.</p>
+            <div class="field" style="margin-bottom:14px;">
+              <label for="snap-scope-select">Snapshot Scope</label>
+              <select id="snap-scope-select" class="select">
+                <option value="ALL">All Students (${db.students.length} records)</option>
+                ${ALL_CLASSES_FILTER.map((c) => {
+                  const cnt = db.students.filter((s) => s.currentClass === c).length;
+                  return `<option value="${c}">Class ${c} (${cnt} students)</option>`;
+                }).join("")}
+                ${db.students.map((s) => `<option value="${s.id}">Single Student — ${esc(s.admissionNo)} (${esc(s.name)})</option>`).join("")}
+              </select>
+            </div>
+            <button type="button" class="btn btn-gold" id="btn-export-snapshot">${ICONS.download} Export Student Snapshot JSON</button>
           </div>
         </section>
 
@@ -4838,30 +5545,164 @@
       document.getElementById("settings-form")?.addEventListener("submit", (e) => {
         e.preventDefault();
         const nextSess = document.getElementById("set-session").value.trim() || db.settings.currentSession;
-        const adminU = document.getElementById("set-admin-user").value.trim();
-        const adminP = document.getElementById("set-admin-pin").value.trim();
-        if (!adminU || !adminP) {
-          toast("Admin Login ID and Passcode cannot be empty.", true);
-          return;
-        }
         db.settings = {
           ...db.settings,
           schoolName: document.getElementById("set-school-name").value.trim() || db.settings.schoolName,
           ministryLine: document.getElementById("set-ministry").value.trim(),
+          schoolCode: document.getElementById("set-school-code").value.trim(),
+          yearEstablished: document.getElementById("set-established").value.trim(),
           address: document.getElementById("set-address").value.trim(),
           motto: document.getElementById("set-motto").value.trim(),
+          schoolPhone: document.getElementById("set-phone").value.trim(),
+          schoolEmail: document.getElementById("set-email").value.trim(),
           principalName: document.getElementById("set-principal").value.trim(),
+          vicePrincipalName: document.getElementById("set-vp").value.trim(),
           currentSession: nextSess,
           currentTerm: document.getElementById("set-term").value,
+          termStartDate: document.getElementById("set-term-start").value,
+          termEndDate: document.getElementById("set-term-end").value,
+          defaultDaysOpened: clampNum(document.getElementById("set-days-opened").value, 1, 150) || 62,
           nextTermBegins: document.getElementById("set-resumption").value.trim(),
           passThreshold: clampNum(document.getElementById("set-threshold").value, 1, 100) || 45,
-          adminUsername: adminU,
-          adminPin: adminP
+          announcement: document.getElementById("set-announcement").value.trim()
         };
         if (!db.sessions.includes(nextSess)) db.sessions.push(nextSess);
         saveDatabase();
         toast("School settings saved.");
         render();
+      });
+
+      // Staff Registry Events
+      const stfSearch = document.getElementById("stf-search");
+      if (stfSearch) {
+        stfSearch.addEventListener("input", (e) => {
+          ui.staffSearch = e.target.value;
+          const pos = stfSearch.selectionStart;
+          render();
+          const refreshed = document.getElementById("stf-search");
+          if (refreshed) {
+            refreshed.focus();
+            try { refreshed.setSelectionRange(pos, pos); } catch {}
+          }
+        });
+      }
+      document.getElementById("stf-role-filter")?.addEventListener("change", (e) => {
+        ui.staffRoleFilter = e.target.value;
+        render();
+      });
+      document.getElementById("stf-status-filter")?.addEventListener("change", (e) => {
+        ui.staffStatusFilter = e.target.value;
+        render();
+      });
+      document.getElementById("btn-open-add-staff")?.addEventListener("click", () => openStaffModal(null));
+      document.getElementById("empty-add-stf-btn")?.addEventListener("click", () => openStaffModal(null));
+      document.getElementById("print-staff-btn")?.addEventListener("click", () => window.print());
+
+      document.querySelectorAll("[data-edit-staff]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const t = db.staff.find((x) => x.id === btn.getAttribute("data-edit-staff"));
+          if (t) openStaffModal(t);
+        });
+      });
+
+      document.querySelectorAll("[data-delete-staff]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const t = db.staff.find((x) => x.id === btn.getAttribute("data-delete-staff"));
+          if (!t) return;
+          confirmAction({
+            title: "Delete Staff Record",
+            message: `Remove ${t.name} (${t.staffId}) from the staff directory? They will no longer be able to sign into the Staff Portal.`,
+            confirmLabel: "Delete Staff",
+            danger: true,
+            onConfirm: () => {
+              db.staff = db.staff.filter((x) => x.id !== t.id);
+              saveDatabase();
+              toast(`Removed ${t.name}.`);
+              render();
+            }
+          });
+        });
+      });
+
+      // Admin Accounts Management
+      document.getElementById("btn-edit-primary-admin")?.addEventListener("click", () => {
+        openModal({
+          title: "Edit Primary Admin Credentials",
+          bodyHTML: `
+            <div class="form-grid">
+              <div class="field">
+                <label for="m-pa-user">Primary Admin ID</label>
+                <input id="m-pa-user" class="input mono" type="text" value="${esc(db.settings.adminUsername)}" />
+              </div>
+              <div class="field">
+                <label for="m-pa-pin">Passcode</label>
+                <input id="m-pa-pin" class="input mono" type="text" value="${esc(db.settings.adminPin)}" />
+              </div>
+            </div>
+          `,
+          footerHTML: `
+            <button type="button" class="btn btn-secondary" id="m-pa-cancel">Cancel</button>
+            <button type="button" class="btn btn-primary" id="m-pa-save">Update Credentials</button>
+          `
+        });
+        document.getElementById("m-pa-cancel").addEventListener("click", closeModal);
+        document.getElementById("m-pa-save").addEventListener("click", () => {
+          const u = document.getElementById("m-pa-user").value.trim();
+          const p = document.getElementById("m-pa-pin").value.trim();
+          if (!u || !p) {
+            toast("Admin ID and Passcode cannot be empty.", true);
+            return;
+          }
+          db.settings.adminUsername = u;
+          db.settings.adminPin = p;
+          saveDatabase();
+          closeModal();
+          toast("Primary admin credentials updated.");
+          render();
+        });
+      });
+
+      document.getElementById("add-admin-account-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const u = document.getElementById("new-admin-user").value.trim();
+        const p = document.getElementById("new-admin-pin").value.trim();
+        if (!u || !p) {
+          toast("Enter both Admin ID and Passcode.", true);
+          return;
+        }
+        const allNames = [
+          db.settings.adminUsername,
+          ...(db.settings.adminAccounts || []).map((a) => a.username)
+        ].map((x) => String(x).toLowerCase());
+        if (allNames.includes(u.toLowerCase())) {
+          toast(`Admin ID "${u}" already exists.`, true);
+          return;
+        }
+        if (!Array.isArray(db.settings.adminAccounts)) db.settings.adminAccounts = [];
+        db.settings.adminAccounts.push({ username: u, pin: p });
+        saveDatabase();
+        toast(`Added admin account "${u}".`);
+        render();
+      });
+
+      document.querySelectorAll("[data-del-admin-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.getAttribute("data-del-admin-idx"), 10);
+          const acc = db.settings.adminAccounts?.[idx];
+          if (!acc) return;
+          confirmAction({
+            title: "Remove Admin Account",
+            message: `Remove "${acc.username}" from Admin Portal access?`,
+            confirmLabel: "Remove Account",
+            danger: true,
+            onConfirm: () => {
+              db.settings.adminAccounts.splice(idx, 1);
+              saveDatabase();
+              toast(`Removed admin account "${acc.username}".`);
+              render();
+            }
+          });
+        });
       });
 
       // Add/Remove subjects
@@ -4945,6 +5786,683 @@
     }
 
     /* =====================================================================
+       STAFF PORTAL
+       ===================================================================== */
+    function renderStaffPortal() {
+      const me = (db.staff || []).find((t) => t.id === sessionAuth.staffId);
+      if (!me) {
+        sessionAuth = { role: null, studentId: null, staffId: null };
+        return renderLoginScreen();
+      }
+      const isLeader = staffHasLeadershipAccess(me);
+      const isPrincipalRole = me.role === "Principal" || me.role === "Vice Principal";
+      const sessions = availableSessions();
+
+      const navItems = [
+        { id: "overview",   label: "Dashboard",       icon: ICONS.dashboard },
+        { id: "scores",     label: "My Scores Entry", icon: ICONS.edit },
+        { id: "class",      label: isLeader ? "Class & Remarks" : "My Form Class", icon: ICONS.users },
+        { id: "broadsheet", label: "Broadsheet",      icon: ICONS.table },
+        { id: "profile",    label: "Profile & PIN",   icon: ICONS.staff }
+      ];
+
+      const titleMap = {
+        overview: "Staff Dashboard",
+        scores: "Subject Scores Entry",
+        class: isLeader ? "Class Remarks & Attendance" : `Form Class — ${me.assignedClass || "Overview"}`,
+        broadsheet: "Class Broadsheet & Rankings",
+        profile: "My Profile & Portal PIN",
+        report: "Student A4 Report Card"
+      };
+
+      const assignedSubs = Array.isArray(me.assignedSubjects) ? me.assignedSubjects : [];
+      const activeStudentsCount = db.students.filter((s) => s.currentClass !== "Graduated").length;
+      const myFormClass = me.assignedClass || (isLeader ? ui.staffClassSelected : "");
+      const myFormRoster = myFormClass ? db.students.filter((s) => s.currentClass === myFormClass) : [];
+
+      let bodyHTML = "";
+      if (ui.staffPortalTab === "overview") {
+        bodyHTML = `
+          ${db.settings.announcement ? `
+            <div class="announcement-box">
+              <strong>School Notice Board</strong>
+              ${esc(db.settings.announcement)}
+            </div>
+          ` : ""}
+
+          <section class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Role &amp; Department</div>
+              <div class="kpi-value" style="font-size:18px;padding-top:4px;">${esc(me.role)}</div>
+              <div class="kpi-meta">${esc(me.department)}</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Assigned Subjects</div>
+              <div class="kpi-value">${isLeader ? "All" : assignedSubs.length}</div>
+              <div class="kpi-meta">${isLeader ? "Leadership access" : (assignedSubs.length ? esc(assignedSubs.slice(0, 2).join(", ")) : "None assigned")}</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Form Class</div>
+              <div class="kpi-value">${me.assignedClass ? esc(me.assignedClass) : (isLeader ? "All" : "—")}</div>
+              <div class="kpi-meta">${me.assignedClass ? `${myFormRoster.length} student(s)` : (isLeader ? `${activeStudentsCount} enrolled` : "No form class")}</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Current Session</div>
+              <div class="kpi-value" style="font-size:19px;padding-top:4px;">${esc(db.settings.currentTerm)}</div>
+              <div class="kpi-meta">${esc(db.settings.currentSession)} &middot; Next: ${esc(db.settings.nextTermBegins)}</div>
+            </div>
+          </section>
+
+          <section class="split-grid">
+            <div class="panel">
+              <h2 class="panel-title" style="margin-bottom:12px;">Assigned Duties &amp; Quick Access</h2>
+              <div style="font-size:13.5px;color:var(--ink-secondary);line-height:1.65;margin-bottom:16px;">
+                <div><strong>Staff ID:</strong> <span class="mono">${esc(me.staffId)}</span></div>
+                <div><strong>Qualification:</strong> ${esc(me.qualification || "—")}</div>
+                <div><strong>Assigned Form Class:</strong> ${me.assignedClass ? esc(me.assignedClass) : "None"}</div>
+                <div><strong>Subjects:</strong> ${assignedSubs.length ? esc(assignedSubs.join(", ")) : (isLeader ? "Full oversight of all school subjects" : "Contact Admin to assign subjects")}</div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                <button type="button" class="btn btn-primary btn-sm" data-stf-nav="scores">${ICONS.edit} Enter CA &amp; Exam Scores</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-stf-nav="class">${ICONS.users} Remarks &amp; Attendance</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-stf-nav="broadsheet">${ICONS.table} Broadsheet</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h2 class="panel-title" style="margin-bottom:12px;">School Calendar &amp; Contact</h2>
+              <div style="font-size:13.5px;color:var(--ink-secondary);line-height:1.7;">
+                <div><strong>School:</strong> ${esc(db.settings.schoolName)}</div>
+                <div><strong>Principal:</strong> ${esc(db.settings.principalName)}</div>
+                <div><strong>Vice Principal:</strong> ${esc(db.settings.vicePrincipalName || "—")}</div>
+                <div><strong>Term Dates:</strong> ${esc(db.settings.termStartDate || "—")} to ${esc(db.settings.termEndDate || "—")}</div>
+                <div><strong>School Days Opened:</strong> ${db.settings.defaultDaysOpened || 62} days &middot; Pass Mark: ${db.settings.passThreshold}%</div>
+                <div><strong>Phone:</strong> ${esc(db.settings.schoolPhone || "—")}</div>
+              </div>
+            </div>
+          </section>
+        `;
+      } else if (ui.staffPortalTab === "scores") {
+        const classSubs = subjectsForClass(ui.staffScoreClass);
+        const allowedSubs = isLeader
+          ? classSubs
+          : classSubs.filter((s) => assignedSubs.includes(s));
+        const availableSubs = allowedSubs.length ? allowedSubs : [];
+        if (availableSubs.length && !availableSubs.includes(ui.staffScoreSubject)) {
+          ui.staffScoreSubject = availableSubs[0];
+        }
+        const roster = studentsInClassForTerm(ui.staffScoreClass, ui.portalSession, ui.portalTerm)
+          .sort((a, b) => a.name.localeCompare(b.name));
+
+        bodyHTML = `
+          <section class="toolbar">
+            <div class="field">
+              <label for="stf-sc-session">Session</label>
+              <select id="stf-sc-session" class="select">
+                ${sessions.map((s) => `<option value="${esc(s)}" ${ui.portalSession === s ? "selected" : ""}>${esc(s)}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field">
+              <label for="stf-sc-term">Term</label>
+              <select id="stf-sc-term" class="select">
+                ${TERMS.map((t) => `<option value="${t}" ${ui.portalTerm === t ? "selected" : ""}>${t}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field">
+              <label for="stf-sc-class">Class</label>
+              <select id="stf-sc-class" class="select">
+                ${CLASSES.map((c) => `<option value="${c}" ${ui.staffScoreClass === c ? "selected" : ""}>${c}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field field-grow">
+              <label for="stf-sc-subject">Subject</label>
+              <select id="stf-sc-subject" class="select" ${availableSubs.length === 0 ? "disabled" : ""}>
+                ${availableSubs.length
+                  ? availableSubs.map((sub) => `<option value="${esc(sub)}" ${ui.staffScoreSubject === sub ? "selected" : ""}>${esc(sub)}</option>`).join("")
+                  : `<option value="">No assigned subject for ${esc(ui.staffScoreClass)}</option>`}
+              </select>
+            </div>
+          </section>
+
+          <section class="panel">
+            ${availableSubs.length === 0 ? `
+              <div class="empty-state">
+                <h3>No subjects assigned for ${esc(ui.staffScoreClass)}</h3>
+                <p>Select another class level that matches your assigned subjects, or ask the School Admin to update your subject assignments.</p>
+              </div>
+            ` : roster.length === 0 ? `
+              <div class="empty-state">
+                <h3>No students in ${esc(ui.staffScoreClass)}</h3>
+                <p>Once students are registered in ${esc(ui.staffScoreClass)}, you can enter their CA and Exam scores here.</p>
+              </div>
+            ` : (() => {
+              const ranks = computeSubjectRankings(ui.portalSession, ui.portalTerm, ui.staffScoreClass, ui.staffScoreSubject);
+              return `
+                <div class="panel-header" style="margin-bottom:14px;">
+                  <div>
+                    <h2 class="panel-title">${esc(ui.staffScoreClass)} &mdash; ${esc(ui.staffScoreSubject)}</h2>
+                    <p class="panel-sub">${esc(ui.portalSession)} &middot; ${esc(ui.portalTerm)} &middot; CA (0–40) + Exam (0–60) &middot; Class avg: ${ranks.avg !== null ? ranks.avg.toFixed(1) + "%" : "—"}</p>
+                  </div>
+                  <button type="button" class="btn btn-primary" id="stf-save-scores-btn">Save Scores</button>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Admission No.</th>
+                        <th>Student Name</th>
+                        <th class="center">CA (0–40)</th>
+                        <th class="center">Exam (0–60)</th>
+                        <th class="num">Total</th>
+                        <th class="center">Grade</th>
+                        <th class="center">Pos.</th>
+                        <th>Remark</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${roster.map((stu) => {
+                        const rec = getStudentScoreRecord(ui.portalSession, ui.portalTerm, stu.id, ui.staffScoreSubject) || {};
+                        const total = computeSubjectScore(rec);
+                        const g = gradeInfo(total);
+                        const pos = ranks.posMap[stu.id];
+                        return `
+                          <tr data-stf-score-row="${stu.id}">
+                            <td class="mono">${esc(stu.admissionNo)}</td>
+                            <td style="font-weight:600;color:var(--green-950);">${esc(stu.name)}</td>
+                            <td class="center"><input type="number" min="0" max="40" class="input input-inline" data-stf-ca="${stu.id}" value="${rec.ca !== null && rec.ca !== undefined ? esc(rec.ca) : ""}" /></td>
+                            <td class="center"><input type="number" min="0" max="60" class="input input-inline" data-stf-exam="${stu.id}" value="${rec.exam !== null && rec.exam !== undefined ? esc(rec.exam) : ""}" /></td>
+                            <td class="num" style="font-weight:700;" data-stf-total="${stu.id}">${total !== null ? total : "—"}</td>
+                            <td class="center ${g.cls}" style="font-weight:700;" data-stf-grade="${stu.id}">${esc(g.grade)}</td>
+                            <td class="center tabular">${pos ? ordinal(pos) : "—"}</td>
+                            <td class="${g.cls}" data-stf-rem="${stu.id}">${esc(g.remark)}</td>
+                          </tr>
+                        `;
+                      }).join("")}
+                    </tbody>
+                  </table>
+                </div>
+              `;
+            })()}
+          </section>
+        `;
+      } else if (ui.staffPortalTab === "class") {
+        const selectableClasses = isLeader ? CLASSES : (me.assignedClass ? [me.assignedClass] : []);
+        if (selectableClasses.length && !selectableClasses.includes(ui.staffClassSelected)) {
+          ui.staffClassSelected = selectableClasses[0];
+        }
+        const sheet = selectableClasses.length
+          ? computeClassBroadsheet(ui.portalSession, ui.portalTerm, ui.staffClassSelected)
+          : null;
+
+        bodyHTML = `
+          <section class="toolbar">
+            <div class="field">
+              <label for="stf-cl-session">Session</label>
+              <select id="stf-cl-session" class="select">
+                ${sessions.map((s) => `<option value="${esc(s)}" ${ui.portalSession === s ? "selected" : ""}>${esc(s)}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field">
+              <label for="stf-cl-term">Term</label>
+              <select id="stf-cl-term" class="select">
+                ${TERMS.map((t) => `<option value="${t}" ${ui.portalTerm === t ? "selected" : ""}>${t}</option>`).join("")}
+              </select>
+            </div>
+            ${selectableClasses.length ? `
+              <div class="field">
+                <label for="stf-cl-class">Class</label>
+                <select id="stf-cl-class" class="select">
+                  ${selectableClasses.map((c) => `<option value="${c}" ${ui.staffClassSelected === c ? "selected" : ""}>${c}</option>`).join("")}
+                </select>
+              </div>
+            ` : ""}
+          </section>
+
+          <section class="panel">
+            ${!selectableClasses.length ? `
+              <div class="empty-state">
+                <h3>No form class assigned</h3>
+                <p>You currently do not have a form class assigned. Form Masters, Principals, Vice Principals, and Exam Officers can manage remarks and attendance here.</p>
+              </div>
+            ` : sheet.students.length === 0 ? `
+              <div class="empty-state">
+                <h3>No students in ${esc(ui.staffClassSelected)}</h3>
+                <p>Students enrolled in this class will appear here automatically.</p>
+              </div>
+            ` : `
+              <div class="panel-header" style="margin-bottom:14px;">
+                <div>
+                  <h2 class="panel-title">${esc(ui.staffClassSelected)} Students (${sheet.students.length})</h2>
+                  <p class="panel-sub">Update attendance, conduct traits, and ${isPrincipalRole ? "teacher &amp; principal remarks" : "class teacher remarks"}.</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th class="center">Pos.</th>
+                      <th>Admission No.</th>
+                      <th>Student Name</th>
+                      <th class="num">Average</th>
+                      <th class="center">Grade</th>
+                      <th class="center">Attendance</th>
+                      <th class="center">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${sheet.students.map((item) => {
+                      const rem = getStudentRemarkRecord(ui.portalSession, ui.portalTerm, item.student.id);
+                      return `
+                        <tr>
+                          <td class="center tabular" style="font-weight:700;">${item.position ? ordinal(item.position) : "—"}</td>
+                          <td class="mono">${esc(item.student.admissionNo)}</td>
+                          <td style="font-weight:600;color:var(--green-950);">${esc(item.student.name)}</td>
+                          <td class="num" style="font-weight:700;">${item.average !== null ? item.average.toFixed(1) + "%" : "—"}</td>
+                          <td class="center ${item.overallGrade.cls}" style="font-weight:700;">${esc(item.overallGrade.grade)}</td>
+                          <td class="center tabular">${rem.daysOpened ? `${rem.daysPresent || 0}/${rem.daysOpened}` : "—"}</td>
+                          <td class="center">
+                            <div class="row-actions">
+                              <button type="button" class="btn btn-secondary btn-sm" data-stf-edit-remark="${item.student.id}">Remarks</button>
+                              <button type="button" class="btn btn-ghost btn-sm" data-stf-view-report="${item.student.id}">Report A4</button>
+                            </div>
+                          </td>
+                        </tr>
+                      `;
+                    }).join("")}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </section>
+        `;
+      } else if (ui.staffPortalTab === "broadsheet") {
+        const selectableClasses = isLeader ? CLASSES : (me.assignedClass ? [me.assignedClass] : CLASSES);
+        if (!selectableClasses.includes(ui.staffClassSelected)) ui.staffClassSelected = selectableClasses[0];
+        const sheet = computeClassBroadsheet(ui.portalSession, ui.portalTerm, ui.staffClassSelected);
+        const threshold = Number(db.settings.passThreshold) || 45;
+
+        bodyHTML = `
+          <section class="toolbar no-print">
+            <div class="field">
+              <label for="stf-bs-session">Session</label>
+              <select id="stf-bs-session" class="select">
+                ${sessions.map((s) => `<option value="${esc(s)}" ${ui.portalSession === s ? "selected" : ""}>${esc(s)}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field">
+              <label for="stf-bs-term">Term</label>
+              <select id="stf-bs-term" class="select">
+                ${TERMS.map((t) => `<option value="${t}" ${ui.portalTerm === t ? "selected" : ""}>${t}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field">
+              <label for="stf-bs-class">Class</label>
+              <select id="stf-bs-class" class="select">
+                ${selectableClasses.map((c) => `<option value="${c}" ${ui.staffClassSelected === c ? "selected" : ""}>${c}</option>`).join("")}
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary" id="stf-print-bs" style="margin-left:auto;">${ICONS.printer} Print Broadsheet</button>
+          </section>
+
+          <section class="panel print-broadsheet-target">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">${esc(ui.staffClassSelected)} Broadsheet &mdash; ${esc(ui.portalTerm)}</h2>
+                <p class="panel-sub">${esc(ui.portalSession)} &middot; Class Avg: ${sheet.classAvg !== null ? sheet.classAvg.toFixed(1) + "%" : "—"} &middot; Pass Rate: ${sheet.passRate !== null ? sheet.passRate.toFixed(0) + "%" : "—"}</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th class="center">Pos.</th>
+                    <th>Admission No.</th>
+                    <th>Student Name</th>
+                    ${sheet.subjects.map((sub) => `<th class="center" title="${esc(sub)}">${esc(sub.split(" ").map((w) => w.slice(0, 3)).join(" "))}</th>`).join("")}
+                    <th class="num">Total</th>
+                    <th class="num">Avg (%)</th>
+                    <th class="center">Grade</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${sheet.students.map((item) => {
+                    const passed = item.average !== null && item.average >= threshold;
+                    return `
+                      <tr>
+                        <td class="center tabular" style="font-weight:700;">${item.position ? ordinal(item.position) : "—"}</td>
+                        <td class="mono">${esc(item.student.admissionNo)}</td>
+                        <td style="font-weight:600;color:var(--green-950);white-space:nowrap;">${esc(item.student.name)}</td>
+                        ${item.rows.map((r) => `<td class="center tabular ${r.total !== null && r.total < threshold ? "text-danger" : ""}">${r.total !== null ? r.total : "—"}</td>`).join("")}
+                        <td class="num" style="font-weight:700;">${item.subjectCount ? item.totalObtained : "—"}</td>
+                        <td class="num" style="font-weight:700;">${item.average !== null ? item.average.toFixed(1) + "%" : "—"}</td>
+                        <td class="center ${item.overallGrade.cls}" style="font-weight:700;">${esc(item.overallGrade.grade)}</td>
+                        <td class="${item.average === null ? "text-muted" : passed ? "text-ok" : "text-danger"}">${item.average === null ? "Pending" : passed ? "Pass" : "Fail"}</td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `;
+      } else if (ui.staffPortalTab === "profile") {
+        bodyHTML = `
+          <section class="split-grid">
+            <div class="panel">
+              <h2 class="panel-title" style="margin-bottom:14px;">Employment Record</h2>
+              <div style="display:grid;gap:10px;font-size:13.5px;color:var(--ink-secondary);">
+                <div><strong>Staff ID:</strong> <span class="mono">${esc(me.staffId)}</span></div>
+                <div><strong>Full Name:</strong> ${esc(me.name)}</div>
+                <div><strong>Gender:</strong> ${esc(me.gender)}</div>
+                <div><strong>Role:</strong> ${esc(me.role)}</div>
+                <div><strong>Department:</strong> ${esc(me.department)}</div>
+                <div><strong>Qualification:</strong> ${esc(me.qualification || "—")}</div>
+                <div><strong>Phone:</strong> ${esc(me.phone || "—")}</div>
+                <div><strong>Email:</strong> ${esc(me.email || "—")}</div>
+                <div><strong>Date Employed:</strong> ${esc(me.dateEmployed ? formatDate(me.dateEmployed) : "—")}</div>
+                <div><strong>Status:</strong> <span class="text-ok">${esc(me.status)}</span></div>
+                <div><strong>Assigned Form Class:</strong> ${me.assignedClass ? esc(me.assignedClass) : "None"}</div>
+                <div><strong>Assigned Subjects:</strong> ${assignedSubs.length ? esc(assignedSubs.join(", ")) : "None"}</div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h2 class="panel-title" style="margin-bottom:6px;">Change My Portal PIN</h2>
+              <p class="panel-sub" style="margin-bottom:16px;">Update the PIN you use to sign into the Staff Portal on this device.</p>
+              <form id="stf-change-pin-form" style="display:flex;flex-direction:column;gap:14px;">
+                <div class="field">
+                  <label for="stf-old-pin">Current PIN</label>
+                  <input id="stf-old-pin" class="input mono" type="password" inputmode="numeric" required />
+                </div>
+                <div class="field">
+                  <label for="stf-new-pin">New PIN (4–8 characters)</label>
+                  <input id="stf-new-pin" class="input mono" type="password" inputmode="numeric" minlength="4" maxlength="8" required />
+                </div>
+                <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Update My PIN</button>
+              </form>
+            </div>
+          </section>
+        `;
+      } else if (ui.staffPortalTab === "report") {
+        const stu = db.students.find((s) => s.id === ui.staffReportStudentId);
+        bodyHTML = stu ? `
+          <div class="toolbar no-print">
+            <button type="button" class="btn btn-secondary btn-sm" id="stf-back-class">Back to Class</button>
+            <button type="button" class="btn btn-primary" id="stf-print-report" style="margin-left:auto;">${ICONS.printer} Print A4 Report Card</button>
+          </div>
+          ${renderA4ReportCard(stu, ui.portalSession, ui.portalTerm)}
+        ` : `<div class="panel"><div class="empty-state"><h3>Student not found</h3></div></div>`;
+      }
+
+      return `
+        <div class="sidebar-scrim ${ui.sidebarOpen ? "open" : ""}" id="stf-sidebar-scrim"></div>
+        <div class="app-shell">
+          <aside class="sidebar ${ui.sidebarOpen ? "open" : ""}" aria-label="Staff navigation">
+            <div class="sidebar-brand">
+              ${crestSVG("sidebar-crest")}
+              <div>
+                <div class="sidebar-brand-name">GPSS Kurfi</div>
+                <div class="sidebar-brand-sub">Staff Portal</div>
+              </div>
+            </div>
+            <nav class="sidebar-nav">
+              ${navItems.map((item) => `
+                <button type="button" class="nav-btn ${ui.staffPortalTab === item.id ? "active" : ""}" data-stf-nav="${item.id}">
+                  ${item.icon}
+                  <span>${esc(item.label)}</span>
+                </button>
+              `).join("")}
+            </nav>
+            <div class="sidebar-footer">
+              <div class="sidebar-session-line">
+                <strong>${esc(me.name)}</strong><br/>
+                ${esc(me.role)} &middot; <span class="mono">${esc(me.staffId)}</span>
+              </div>
+              <button type="button" class="btn sidebar-logout" id="stf-logout-btn">
+                ${ICONS.logout} Sign Out
+              </button>
+            </div>
+          </aside>
+
+          <div class="main-column">
+            <header class="topbar no-print">
+              <div class="topbar-left">
+                <button type="button" class="menu-toggle" id="stf-menu-toggle" aria-label="Open menu">${ICONS.menu}</button>
+                <div style="min-width:0;">
+                  <h1 class="topbar-title">${esc(titleMap[ui.staffPortalTab] || "Staff Portal")}</h1>
+                  <div class="topbar-meta">${esc(db.settings.schoolName)} &middot; ${esc(db.settings.currentSession)} (${esc(db.settings.currentTerm)})</div>
+                </div>
+              </div>
+              <div class="topbar-actions">
+                <button type="button" class="btn btn-secondary btn-sm" data-stf-nav="scores">${ICONS.edit} Enter Scores</button>
+              </div>
+            </header>
+            <main class="content">${bodyHTML}</main>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindStaffPortalEvents() {
+      const me = (db.staff || []).find((t) => t.id === sessionAuth.staffId);
+      if (!me) return;
+      const isPrincipalRole = me.role === "Principal" || me.role === "Vice Principal";
+
+      const toggle = document.getElementById("stf-menu-toggle");
+      const scrim = document.getElementById("stf-sidebar-scrim");
+      const sidebar = document.querySelector(".sidebar");
+      toggle?.addEventListener("click", () => {
+        ui.sidebarOpen = true;
+        sidebar?.classList.add("open");
+        scrim?.classList.add("open");
+      });
+      scrim?.addEventListener("click", () => {
+        ui.sidebarOpen = false;
+        sidebar?.classList.remove("open");
+        scrim?.classList.remove("open");
+      });
+
+      document.querySelectorAll("[data-stf-nav]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          ui.staffPortalTab = btn.getAttribute("data-stf-nav");
+          ui.sidebarOpen = false;
+          render();
+        });
+      });
+
+      document.getElementById("stf-logout-btn")?.addEventListener("click", () => {
+        sessionAuth = { role: null, studentId: null, staffId: null };
+        ui.loginTab = "staff";
+        render();
+      });
+
+      // Score entry filters & live calc
+      document.getElementById("stf-sc-session")?.addEventListener("change", (e) => { ui.portalSession = e.target.value; render(); });
+      document.getElementById("stf-sc-term")?.addEventListener("change", (e) => { ui.portalTerm = e.target.value; render(); });
+      document.getElementById("stf-sc-class")?.addEventListener("change", (e) => { ui.staffScoreClass = e.target.value; render(); });
+      document.getElementById("stf-sc-subject")?.addEventListener("change", (e) => { ui.staffScoreSubject = e.target.value; render(); });
+
+      document.querySelectorAll("[data-stf-ca], [data-stf-exam]").forEach((inp) => {
+        inp.addEventListener("input", () => {
+          const isCa = inp.hasAttribute("data-stf-ca");
+          const sid = inp.getAttribute(isCa ? "data-stf-ca" : "data-stf-exam");
+          const max = isCa ? 40 : 60;
+          if (inp.value !== "") {
+            const n = parseFloat(inp.value);
+            if (n > max) inp.value = String(max);
+            if (n < 0) inp.value = "0";
+          }
+          const caV = document.querySelector(`[data-stf-ca="${sid}"]`)?.value ?? "";
+          const exV = document.querySelector(`[data-stf-exam="${sid}"]`)?.value ?? "";
+          const hasAny = caV !== "" || exV !== "";
+          const total = hasAny ? Math.round(((caV !== "" ? clampNum(caV, 0, 40) : 0) + (exV !== "" ? clampNum(exV, 0, 60) : 0)) * 10) / 10 : null;
+          const g = gradeInfo(total);
+          const tEl = document.querySelector(`[data-stf-total="${sid}"]`);
+          const gEl = document.querySelector(`[data-stf-grade="${sid}"]`);
+          const rEl = document.querySelector(`[data-stf-rem="${sid}"]`);
+          if (tEl) tEl.textContent = total !== null ? total : "—";
+          if (gEl) { gEl.textContent = g.grade; gEl.className = "center " + g.cls; }
+          if (rEl) { rEl.textContent = g.remark; rEl.className = g.cls; }
+        });
+      });
+
+      document.getElementById("stf-save-scores-btn")?.addEventListener("click", () => {
+        const tk = makeTermKey(ui.portalSession, ui.portalTerm);
+        if (!db.results[tk]) db.results[tk] = {};
+        if (!db.remarks[tk]) db.remarks[tk] = {};
+        let count = 0;
+        document.querySelectorAll("[data-stf-score-row]").forEach((tr) => {
+          const sid = tr.getAttribute("data-stf-score-row");
+          const caRaw = tr.querySelector(`[data-stf-ca="${sid}"]`)?.value ?? "";
+          const exRaw = tr.querySelector(`[data-stf-exam="${sid}"]`)?.value ?? "";
+          if (!db.results[tk][sid]) db.results[tk][sid] = {};
+          if (!db.remarks[tk][sid]) {
+            db.remarks[tk][sid] = { teacherRemark: "", principalRemark: "", daysPresent: 0, daysOpened: db.settings.defaultDaysOpened || 62, classAtTerm: ui.staffScoreClass, ratings: {} };
+          }
+          db.remarks[tk][sid].classAtTerm = ui.staffScoreClass;
+          if (caRaw === "" && exRaw === "") {
+            delete db.results[tk][sid][ui.staffScoreSubject];
+          } else {
+            db.results[tk][sid][ui.staffScoreSubject] = {
+              ca: caRaw === "" ? 0 : clampNum(caRaw, 0, 40),
+              exam: exRaw === "" ? 0 : clampNum(exRaw, 0, 60)
+            };
+            count++;
+          }
+        });
+        db.isDemoData = false;
+        saveDatabase();
+        toast(`Saved ${ui.staffScoreSubject} scores for ${count} student(s).`);
+        render();
+      });
+
+      // Form class remarks & attendance
+      document.getElementById("stf-cl-session")?.addEventListener("change", (e) => { ui.portalSession = e.target.value; render(); });
+      document.getElementById("stf-cl-term")?.addEventListener("change", (e) => { ui.portalTerm = e.target.value; render(); });
+      document.getElementById("stf-cl-class")?.addEventListener("change", (e) => { ui.staffClassSelected = e.target.value; render(); });
+
+      document.querySelectorAll("[data-stf-edit-remark]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sid = btn.getAttribute("data-stf-edit-remark");
+          const stu = db.students.find((s) => s.id === sid);
+          if (!stu) return;
+          const rem = getStudentRemarkRecord(ui.portalSession, ui.portalTerm, sid);
+          openModal({
+            title: `Remarks & Attendance — ${stu.name}`,
+            wide: true,
+            bodyHTML: `
+              <div class="form-grid">
+                <div class="field">
+                  <label for="m-rem-present">Days Present</label>
+                  <input id="m-rem-present" class="input tabular" type="number" min="0" max="150" value="${rem.daysPresent || 0}" />
+                </div>
+                <div class="field">
+                  <label for="m-rem-opened">Total School Days</label>
+                  <input id="m-rem-opened" class="input tabular" type="number" min="0" max="150" value="${rem.daysOpened || db.settings.defaultDaysOpened || 62}" />
+                </div>
+                <div class="field span-full">
+                  <label for="m-rem-teacher">Class Teacher's Remark</label>
+                  <textarea id="m-rem-teacher" class="textarea">${esc(rem.teacherRemark || "")}</textarea>
+                </div>
+                ${isPrincipalRole ? `
+                  <div class="field span-full">
+                    <label for="m-rem-principal">Principal's Remark</label>
+                    <textarea id="m-rem-principal" class="textarea">${esc(rem.principalRemark || "")}</textarea>
+                  </div>
+                ` : ""}
+                <div class="span-full">
+                  <div style="font-size:12.5px;font-weight:600;color:var(--ink-secondary);margin-bottom:8px;">Affective &amp; Psychomotor Traits (1–5)</div>
+                  <div class="form-grid-3">
+                    ${TRAITS.map((trName) => {
+                      const val = Number(rem.ratings?.[trName]) || 0;
+                      return `
+                        <div class="field">
+                          <label for="m-tr-${esc(trName)}">${esc(trName)}</label>
+                          <select id="m-tr-${esc(trName)}" class="select" data-m-trait="${esc(trName)}">
+                            <option value="0" ${val === 0 ? "selected" : ""}>Not Rated</option>
+                            <option value="5" ${val === 5 ? "selected" : ""}>5 — Excellent</option>
+                            <option value="4" ${val === 4 ? "selected" : ""}>4 — Very Good</option>
+                            <option value="3" ${val === 3 ? "selected" : ""}>3 — Good</option>
+                            <option value="2" ${val === 2 ? "selected" : ""}>2 — Fair</option>
+                            <option value="1" ${val === 1 ? "selected" : ""}>1 — Poor</option>
+                          </select>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+              </div>
+            `,
+            footerHTML: `
+              <button type="button" class="btn btn-secondary" id="m-rem-cancel">Cancel</button>
+              <button type="button" class="btn btn-primary" id="m-rem-save">Save Remarks</button>
+            `
+          });
+          document.getElementById("m-rem-cancel").addEventListener("click", closeModal);
+          document.getElementById("m-rem-save").addEventListener("click", () => {
+            const tk = makeTermKey(ui.portalSession, ui.portalTerm);
+            if (!db.remarks[tk]) db.remarks[tk] = {};
+            const ratings = {};
+            document.querySelectorAll("[data-m-trait]").forEach((sel) => {
+              ratings[sel.getAttribute("data-m-trait")] = Number(sel.value) || 0;
+            });
+            const prev = getStudentRemarkRecord(ui.portalSession, ui.portalTerm, sid);
+            db.remarks[tk][sid] = {
+              ...prev,
+              daysPresent: clampNum(document.getElementById("m-rem-present").value, 0, 150) || 0,
+              daysOpened: clampNum(document.getElementById("m-rem-opened").value, 0, 150) || 0,
+              teacherRemark: document.getElementById("m-rem-teacher").value.trim(),
+              principalRemark: isPrincipalRole ? (document.getElementById("m-rem-principal")?.value.trim() || "") : prev.principalRemark,
+              classAtTerm: ui.staffClassSelected,
+              ratings
+            };
+            saveDatabase();
+            closeModal();
+            toast(`Saved remarks & attendance for ${stu.name}.`);
+            render();
+          });
+        });
+      });
+
+      document.querySelectorAll("[data-stf-view-report]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          ui.staffReportStudentId = btn.getAttribute("data-stf-view-report");
+          ui.staffPortalTab = "report";
+          render();
+        });
+      });
+
+      document.getElementById("stf-back-class")?.addEventListener("click", () => { ui.staffPortalTab = "class"; render(); });
+      document.getElementById("stf-print-report")?.addEventListener("click", () => window.print());
+
+      // Broadsheet controls
+      document.getElementById("stf-bs-session")?.addEventListener("change", (e) => { ui.portalSession = e.target.value; render(); });
+      document.getElementById("stf-bs-term")?.addEventListener("change", (e) => { ui.portalTerm = e.target.value; render(); });
+      document.getElementById("stf-bs-class")?.addEventListener("change", (e) => { ui.staffClassSelected = e.target.value; render(); });
+      document.getElementById("stf-print-bs")?.addEventListener("click", () => window.print());
+
+      // Change own PIN
+      document.getElementById("stf-change-pin-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const oldPin = document.getElementById("stf-old-pin").value.trim();
+        const newPin = document.getElementById("stf-new-pin").value.trim();
+        if (oldPin !== String(me.pin)) {
+          toast("Current PIN does not match.", true);
+          return;
+        }
+        if (newPin.length < 4) {
+          toast("New PIN must be at least 4 characters.", true);
+          return;
+        }
+        me.pin = newPin;
+        saveDatabase();
+        toast("Your Staff Portal PIN has been updated.");
+        render();
+      });
+    }
+
+    /* =====================================================================
        STUDENT PORTAL
        ===================================================================== */
     function renderStudentPortal() {
@@ -5002,6 +6520,13 @@
             </div>
             <button type="button" class="btn btn-primary" id="sp-open-report-btn">${ICONS.printer} A4 Report Card</button>
           </div>
+
+          ${db.settings.announcement ? `
+            <div class="announcement-box no-print">
+              <strong>School Notice Board</strong>
+              ${esc(db.settings.announcement)}
+            </div>
+          ` : ""}
 
           <section class="kpi-grid">
             <div class="kpi-card">
@@ -5196,6 +6721,13 @@
               <input type="file" id="pp-sync-input" accept=".json,application/json" class="sr-only" />
             </label>
           </section>
+
+          ${db.settings.announcement ? `
+            <div class="announcement-box no-print">
+              <strong>School Notice Board</strong>
+              ${esc(db.settings.announcement)}
+            </div>
+          ` : ""}
 
           <div class="toolbar no-print">
             <div style="margin-right:auto;">
